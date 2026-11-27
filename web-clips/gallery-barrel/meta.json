@@ -1,0 +1,10 @@
+{
+  "slug": "gallery-barrel",
+  "clipId": "ac79cbe3-128e-4469-8c07-dfcbfec095ba",
+  "title": "AI 风格对比墙 · 3D 圆柱环幕立体素材画廊",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 360,
+  "engine": "Three.js 3D Curved Cylindrical Barrel Gallery"
+}

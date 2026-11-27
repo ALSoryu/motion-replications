@@ -26,6 +26,11 @@
 | `fx-rack-focus` | AI 运镜光学拉焦景深演示 | **Three.js 3D 棚拍 + 光学散景拉焦引擎** | 前/中/后景三层真实高斯散景动态变焦 + 底部 `FOCUS` 焦距读数与镜头焦段切换（AI 视频运镜教学） |
 | `carousel-progress-scrubber` | AI 智能切片时间轴预览条 | **High-DPI 多镜头时间轴 + 吸附滑块** | 多画幅视频切片横排滑动 + 底部高光进度条拖拽联动（AI 自动剪辑 / 切片教学演示） |
 | `multi-state-badge` | AI 任务状态多态胶囊 | **物理弹簧布局微交互 + 暗黑点阵底纹** | `Start → Processing → Done` 弹性自适应宽度胶囊、旋转加载弧与对勾绘制（AI 工作流万能 HUD 贴纸） |
+| `gallery-barrel` | AI 风格对比墙 3D 圆柱环幕 | **Three.js 3D 弧形圆柱环幕画廊** | 8 张带真实圆柱曲率的圆角高光素材卡 360° 立体环绕（AI 多风格滤镜 / 多模型出图对比墙） |
+| `three-tsl` | AI 扩散去噪炭笔点画 Shader | **WebGL2 GPU 16,500 点画形变着色器** | 炭黑与朱红 3D 点画球体 ↔ 45° 斜线木刻版画粒子群湍流形变（Diffusion 扩散加噪/去噪视觉隐喻） |
+| `color-picker` | AI 调色控制霓虹色轮 | **High-DPI Canvas2D 发光光谱花瓣色轮** | 12 瓣重叠光谱色轮 + 磨砂放大镜悬停高亮 + 动态虹彩外环（AI 视频调色/LUT 控制教学） |
+| `now-playing` | AI 配音/配乐动态播放卡片 | **iOS 弹性抽屉卡片 + 霓虹封面绘制** | 暗黑雨夜封面播放卡片、进度条推进与顶部下拉弹性收起/展开（ElevenLabs / Suno 音频教学演示） |
+| `collision-hover-grid` | AI 注意力矩阵波纹扫频 | **High-DPI Canvas2D 20×20 物理拖尾矩阵** | 深灰 20×20 像素矩阵随指针扫过激发高亮衰减彗星拖尾（Transformer Attention 注意力矩阵科普） |
 
 #### 一键渲染与自媒体换皮用法
 

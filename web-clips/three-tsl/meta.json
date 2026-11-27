@@ -1,0 +1,10 @@
+{
+  "slug": "three-tsl",
+  "clipId": "ada2f83c-f9f6-44a8-8532-193991d714c5",
+  "title": "AI 扩散去噪隐喻 · 实时炭笔点画颗粒 Shader",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 180,
+  "engine": "WebGL2 GPU 24,000 Charcoal-Stipple Diffusion Morph Shader"
+}

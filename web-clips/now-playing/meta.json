@@ -1,0 +1,10 @@
+{
+  "slug": "now-playing",
+  "clipId": "53fd50ed-069d-4be7-9adb-6e282d342b22",
+  "title": "AI 配音演示 · 暗黑封面与动态播放控制卡片",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 216,
+  "engine": "High-Craft iOS Dynamic Sheet Card + Custom Canvas Album Art"
+}

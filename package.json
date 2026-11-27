@@ -42,7 +42,12 @@
     "render:web:rackfocus": "node scripts/render-web.mjs fx-rack-focus",
     "render:web:scrubber": "node scripts/render-web.mjs carousel-progress-scrubber",
     "render:web:badge": "node scripts/render-web.mjs multi-state-badge",
-    "render:web:ai-kit": "npm run render:web:bezier && npm run render:web:vgpu && npm run render:web:pixels && npm run render:web:film && npm run render:web:rackfocus && npm run render:web:scrubber && npm run render:web:badge",
+    "render:web:barrel": "node scripts/render-web.mjs gallery-barrel",
+    "render:web:tsl": "node scripts/render-web.mjs three-tsl",
+    "render:web:color": "node scripts/render-web.mjs color-picker",
+    "render:web:nowplaying": "node scripts/render-web.mjs now-playing",
+    "render:web:hovergrid": "node scripts/render-web.mjs collision-hover-grid",
+    "render:web:ai-kit": "npm run render:web:bezier && npm run render:web:vgpu && npm run render:web:pixels && npm run render:web:film && npm run render:web:rackfocus && npm run render:web:scrubber && npm run render:web:badge && npm run render:web:barrel && npm run render:web:tsl && npm run render:web:color && npm run render:web:nowplaying && npm run render:web:hovergrid",
     "render:web:all": "npm run render:web:topography && npm run render:web:metalflower && npm run render:web:particleorb && npm run render:web:aimatrix && npm run render:web:framer && npm run render:web:gacha && npm run render:web:oddlights && npm run render:web:ai-kit"
   },
   "dependencies": {

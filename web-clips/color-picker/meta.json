@@ -1,0 +1,10 @@
+{
+  "slug": "color-picker",
+  "clipId": "657017f8-13fd-468d-a465-fe195110aee8",
+  "title": "AI 调色控制 · 暗黑霓虹发光色轮微交互",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 180,
+  "engine": "High-DPI Canvas2D Luminous Spectral Flower Wheel + Spring Cursor"
+}

@@ -1,0 +1,38 @@
+export const PRESETS = {
+  reference: {
+    bgColor: '#0b0f12',
+    showHud: false,
+    stops: [
+      { hue: 0, label: 'CRIMSON' },
+      { hue: 30, label: 'AMBER' },
+      { hue: 60, label: 'SOLAR' },
+      { hue: 95, label: 'LIME' },
+      { hue: 135, label: 'EMERALD' },
+      { hue: 170, label: 'MINT' },
+      { hue: 200, label: 'CYAN' },
+      { hue: 225, label: 'COBALT' },
+      { hue: 255, label: 'INDIGO' },
+      { hue: 285, label: 'VIOLET' },
+      { hue: 315, label: 'MAGENTA' },
+      { hue: 340, label: 'ROSE' },
+    ],
+  },
+  selfMedia: {
+    bgColor: '#0b0f12',
+    showHud: true,
+    stops: [
+      { hue: 0, label: 'AI 调色 · 绯红暖调' },
+      { hue: 30, label: 'AI 调色 · 落日琥珀' },
+      { hue: 60, label: 'AI 调色 · 胶片金黄' },
+      { hue: 95, label: 'AI 调色 · 酸橙极客' },
+      { hue: 135, label: 'AI 调色 · 森系翠绿' },
+      { hue: 170, label: 'AI 调色 · 青蓝胶片' },
+      { hue: 200, label: 'AI 调色 · 赛博冰青' },
+      { hue: 225, label: 'AI 调色 · 钴蓝科技' },
+      { hue: 255, label: 'AI 调色 · 靛蓝夜色' },
+      { hue: 285, label: 'AI 调色 · 幻紫霓虹' },
+      { hue: 315, label: 'AI 调色 · 洋红赛博' },
+      { hue: 340, label: 'AI 调色 · 玫瑰微醺' },
+    ],
+  },
+};

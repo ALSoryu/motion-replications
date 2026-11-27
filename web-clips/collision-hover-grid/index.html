@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Collision Hover Grid — Neural Attention Matrix Replication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #0c1012;
+      font-family: "SF Mono", "JetBrains Mono", "PingFang SC", monospace;
+    }
+    #stage { position: relative; width: 960px; height: 600px; background: #0c1012; overflow: hidden; }
+    canvas#grid { position: absolute; inset: 0; width: 960px; height: 600px; display: block; }
+    #header {
+      position: absolute;
+      left: 50%;
+      top: 76px;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      pointer-events: none;
+    }
+    #cursor { position: absolute; left: 0; top: 0; width: 22px; height: 22px; pointer-events: none; z-index: 20; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="grid" width="1920" height="1200"></canvas>
+    <div id="header"></div>
+    <svg id="cursor" viewBox="0 0 24 24" fill="none">
+      <path d="M5 3L5 19L9.4 14.8L12.6 21L15 19.7L11.8 13.6L17.6 13.6L5 3Z" fill="#0d0f12" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { CollisionHoverGridScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    document.body.style.background = config.bgColor;
+    document.getElementById('stage').style.background = config.bgColor;
+
+    const scene = new CollisionHoverGridScene(
+      document.getElementById('grid'),
+      {
+        header: document.getElementById('header'),
+        cursor: document.getElementById('cursor'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 210, 210, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

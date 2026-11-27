@@ -1,0 +1,10 @@
+{
+  "slug": "collision-hover-grid",
+  "clipId": "e6711071-fd54-4c31-b9e8-451e1eb1d2e3",
+  "title": "AI 注意力矩阵 · 暗黑像素网格波纹扫频图解",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 210,
+  "engine": "High-DPI Canvas2D 20x20 Attention-Sweep Physics Matrix"
+}

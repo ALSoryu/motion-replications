@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Three TSL Charcoal Stipple — Diffusion Morph Replication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 960px; height: 600px; overflow: hidden; background: #ffffff; }
+    #stage { position: relative; width: 960px; height: 600px; background: #ffffff; }
+    canvas#gl { display: block; width: 960px; height: 600px; }
+    #label {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      font-family: "SF Mono", "JetBrains Mono", "PingFang SC", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(15, 20, 26, 0.56);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="960" height="600"></canvas>
+    <div id="label"></div>
+  </div>
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { ThreeTslStippleScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    const scene = new ThreeTslStippleScene(
+      document.getElementById('gl'),
+      document.getElementById('label'),
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 180, 180, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "slug": "bezier-curve-editor",
+  "clipId": "bbb3706f-3a44-44d9-b08a-0f339cb3eadc",
+  "title": "AI 剪辑变速曲线 · 洋红贝塞尔关键帧参数编辑器",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 180,
+  "engine": "High-DPI Canvas2D Bezier Engine + Precision Dark Pro Inspector"
+}

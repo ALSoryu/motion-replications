@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FX Rack Focus — Optical Bokeh Depth-of-Field Replication</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #f6f8fb;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage { position: relative; width: 960px; height: 600px; background: #f6f8fb; }
+    #cards { position: absolute; inset: 0; }
+    .depth-card {
+      position: absolute;
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      will-change: filter, transform;
+    }
+    .card-img {
+      width: 100%;
+      flex: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .card-caption {
+      height: 22px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #64748b;
+      background: #ffffff;
+      font-family: "SF Mono", ui-monospace, monospace;
+    }
+    .card-caption strong {
+      color: #0f172a;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+    }
+    .lens-hud {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+    }
+    .focus-readout {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      min-width: 82px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .lens-buttons {
+      display: flex;
+      gap: 4px;
+    }
+    .lens-btn {
+      height: 22px;
+      padding: 0 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+    }
+    .lens-btn.active {
+      background: #0b0d11;
+      border-color: #0b0d11;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="cards"></div>
+    <div class="lens-hud">
+      <div id="focus-readout" class="focus-readout">FOCUS  0</div>
+      <div id="lens-buttons" class="lens-buttons"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { FxRackFocusScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    const scene = new FxRackFocusScene(
+      {
+        cardsWrap: document.getElementById('cards'),
+        buttonsWrap: document.getElementById('lens-buttons'),
+        focusReadout: document.getElementById('focus-readout'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 300, 300, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

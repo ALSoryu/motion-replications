@@ -1,0 +1,10 @@
+{
+  "slug": "fx-rack-focus",
+  "clipId": "494fe813-31bb-48af-9e2a-3623263821d2",
+  "title": "AI 运镜教学 · 电影级光学拉焦与景深虚化切换",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 300,
+  "engine": "Three.js 3D Studio Renders + Optical Gaussian Bokeh Rack-Focus"
+}

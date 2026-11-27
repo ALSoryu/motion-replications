@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Multi-State Badge — Spring Micro-Interaction Replication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #0c1012;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 960px;
+      height: 600px;
+      background: #0c1012;
+      overflow: hidden;
+    }
+    /* Subtle obsidian micro dot matrix near lower half (exact match to badge_ref.jpg!) */
+    .dot-grid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 210px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+    }
+    .pill {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      height: 44px;
+      border-radius: 999px;
+      background: #f8fafc;
+      color: #0b0e11;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .pill-label {
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #0d1115;
+    }
+    #spinner, #check {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="dot-grid"></div>
+    <div id="pill" class="pill">
+      <svg id="spinner" viewBox="0 0 24 24" fill="none" style="display:none">
+        <circle cx="12" cy="12" r="9" stroke="rgba(13,17,21,0.16)" stroke-width="2.4"/>
+        <path d="M12 3a9 9 0 0 1 9 9" stroke="#0d1115" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <svg id="check" viewBox="0 0 24 24" fill="none" style="display:none">
+        <path id="check-path" d="M5 12.5L9.8 17.2L19 7.8" stroke="#0d1115" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="0"/>
+      </svg>
+      <span id="pill-label" class="pill-label">Start</span>
+    </div>
+
+    <svg id="cursor" viewBox="0 0 24 24" fill="none">
+      <path d="M8 2.5C8 1.9 8.5 1.5 9 1.5C9.6 1.5 10 1.9 10 2.5V10.5H10.5C11 9.8 12.1 9.8 12.5 10.6C13.1 10.1 14.2 10.3 14.6 11.1C15.3 10.8 16.5 11.3 16.5 12.5V16C16.5 18.8 14.3 21 11.5 21H9.8C7.6 21 6.1 19.7 5.2 17.6L3.3 13.4C2.9 12.5 3.4 11.5 4.3 11.3C5 11.1 5.7 11.5 6.1 12.1L8 14.5V2.5Z" fill="#ffffff" stroke="#0d0f12" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { MultiStateBadgeScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    const scene = new MultiStateBadgeScene(
+      {
+        pill: document.getElementById('pill'),
+        label: document.getElementById('pill-label'),
+        spinner: document.getElementById('spinner'),
+        check: document.getElementById('check'),
+        checkPath: document.getElementById('check-path'),
+        cursor: document.getElementById('cursor'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 228, 228, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

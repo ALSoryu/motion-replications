@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Carousel Progress Scrubber — AI Timeline Replication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #0b1010;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    #stage { position: relative; width: 960px; height: 600px; background: #0b1010; overflow: hidden; }
+    .viewport {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 188px;
+      height: 202px;
+      overflow: hidden;
+    }
+    .track {
+      display: flex;
+      gap: 14px;
+      height: 200px;
+      will-change: transform;
+    }
+    .clip-card {
+      position: relative;
+      height: 200px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #141a1d;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .clip-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .clip-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(8, 12, 16, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+    .scrubber-rail {
+      position: absolute;
+      left: 280px;
+      top: 406px;
+      width: 400px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .scrubber-thumb {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+    }
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="viewport">
+      <div id="track" class="track"></div>
+    </div>
+    <div class="scrubber-rail">
+      <div id="thumb" class="scrubber-thumb"></div>
+    </div>
+    <svg id="cursor" viewBox="0 0 24 24" fill="none">
+      <path d="M5 3L5 19L9.4 14.8L12.6 21L15 19.7L11.8 13.6L17.6 13.6L5 3Z" fill="#0d0f12" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { CarouselProgressScrubberScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    document.body.style.background = config.bgColor;
+    document.getElementById('stage').style.background = config.bgColor;
+
+    const scene = new CarouselProgressScrubberScene(
+      {
+        track: document.getElementById('track'),
+        thumb: document.getElementById('thumb'),
+        cursor: document.getElementById('cursor'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 180, 180, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "slug": "gallery-film",
+  "clipId": "a6fdde1c-ebb7-4def-8621-5527e0109616",
+  "title": "AI 分镜拉片 · 暗黑宽银幕 3D 电影封面流",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 360,
+  "engine": "Three.js 3D Anamorphic Cinema Coverflow + Director Shot Slate"
+}

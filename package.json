@@ -35,7 +35,15 @@
     "render:web:framer": "node scripts/render-web.mjs framer-ai-prompt",
     "render:web:gacha": "node scripts/render-web.mjs gacha-capsule",
     "render:web:oddlights": "node scripts/render-web.mjs odd-lights-coverflow",
-    "render:web:all": "npm run render:web:topography && npm run render:web:metalflower && npm run render:web:particleorb && npm run render:web:aimatrix && npm run render:web:framer && npm run render:web:gacha && npm run render:web:oddlights"
+    "render:web:bezier": "node scripts/render-web.mjs bezier-curve-editor",
+    "render:web:vgpu": "node scripts/render-web.mjs vgpu-uniforms",
+    "render:web:pixels": "node scripts/render-web.mjs curtains-pixels",
+    "render:web:film": "node scripts/render-web.mjs gallery-film",
+    "render:web:rackfocus": "node scripts/render-web.mjs fx-rack-focus",
+    "render:web:scrubber": "node scripts/render-web.mjs carousel-progress-scrubber",
+    "render:web:badge": "node scripts/render-web.mjs multi-state-badge",
+    "render:web:ai-kit": "npm run render:web:bezier && npm run render:web:vgpu && npm run render:web:pixels && npm run render:web:film && npm run render:web:rackfocus && npm run render:web:scrubber && npm run render:web:badge",
+    "render:web:all": "npm run render:web:topography && npm run render:web:metalflower && npm run render:web:particleorb && npm run render:web:aimatrix && npm run render:web:framer && npm run render:web:gacha && npm run render:web:oddlights && npm run render:web:ai-kit"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.242",

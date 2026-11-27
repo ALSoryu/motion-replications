@@ -1,0 +1,10 @@
+{
+  "slug": "curtains-pixels",
+  "clipId": "3d632755-9935-418a-b0cc-d74616fc8fa1",
+  "title": "AI 章节转场 · 黑黄巨字像素矩阵擦除切屏",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 300,
+  "engine": "WebGL2 GLSL Staggered Pixel-Matrix Curtain Shader + Editorial HUD"
+}

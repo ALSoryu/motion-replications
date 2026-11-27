@@ -1,0 +1,10 @@
+{
+  "slug": "carousel-progress-scrubber",
+  "clipId": "35923e98-d282-4f9a-af17-936eab353fdf",
+  "title": "AI 智能切片 · 暗黑多镜头时间轴进度预览条",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 180,
+  "engine": "High-DPI Canvas2D Media Cards + Precision Timeline Scrubber HUD"
+}

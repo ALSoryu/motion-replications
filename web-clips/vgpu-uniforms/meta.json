@@ -1,0 +1,10 @@
+{
+  "slug": "vgpu-uniforms",
+  "clipId": "32203a02-db85-49c2-8469-5b3bb36c92aa",
+  "title": "AI 向量星云 · WebGPU 七彩 3D 粒子环形场",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 360,
+  "engine": "WebGL2 GPU 24,000 Rainbow-Spectrum 3D Torus Particle Shaders"
+}

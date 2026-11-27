@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bezier Curve Editor — Precision Motion Parameter Replication</title>
+  <style>
+    :root { --accent: #ff0877; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #0a1010;
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 960px;
+      height: 600px;
+      background: #0a1010;
+    }
+    canvas#plot {
+      position: absolute;
+      inset: 0;
+      width: 960px;
+      height: 600px;
+      display: block;
+    }
+    .panel {
+      position: absolute;
+      left: 465px;
+      top: 136px;
+      width: 322px;
+      padding: 20px 22px 22px;
+      background: #0d1314;
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      color: rgba(226, 232, 236, 0.78);
+      font-size: 11px;
+    }
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 11px;
+      padding-bottom: 6px;
+    }
+    .swatch {
+      width: 21px;
+      height: 21px;
+      border-radius: 3px;
+    }
+    .swatch.active {
+      width: 25px;
+      height: 25px;
+      margin: -2px 0;
+      border: 2px solid #ffffff;
+      border-radius: 4px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 20px;
+    }
+    .row-label {
+      color: rgba(210, 218, 222, 0.68);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .curve-boxes {
+      display: flex;
+      gap: 6px;
+    }
+    .num-pill {
+      min-width: 39px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #141b1c;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      color: #f1f5f9;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail {
+      position: relative;
+      width: 68px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    .rail-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .rail-thumb {
+      position: absolute;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .checkbox {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      transition: none;
+    }
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="plot" width="1920" height="1200"></canvas>
+
+    <div class="panel">
+      <div id="swatches" class="swatches"></div>
+
+      <div class="row">
+        <span id="lbl-curve" class="row-label">Curve</span>
+        <div class="curve-boxes">
+          <div id="c0" class="num-pill">0.5</div>
+          <div id="c1" class="num-pill">0.31</div>
+          <div id="c2" class="num-pill">0.25</div>
+          <div id="c3" class="num-pill">1</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-pathWidth" class="row-label">pathWidth</span>
+        <div class="slider-wrap">
+          <div class="rail"><div class="rail-fill" style="width:24%"></div><div class="rail-thumb" style="left:24%"></div></div>
+          <div class="num-pill">2</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-axisWidth" class="row-label">axisWidth</span>
+        <div class="slider-wrap">
+          <div class="rail"><div class="rail-fill" style="width:28%"></div><div class="rail-thumb" style="left:28%"></div></div>
+          <div class="num-pill">1</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-controlRadius" class="row-label">controlRadius</span>
+        <div class="slider-wrap">
+          <div class="rail"><div class="rail-fill" style="width:36%"></div><div class="rail-thumb" style="left:36%"></div></div>
+          <div class="num-pill">6</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-tetherWidth" class="row-label">tetherWidth</span>
+        <div class="slider-wrap">
+          <div class="rail"><div class="rail-fill" style="width:28%"></div><div class="rail-thumb" style="left:28%"></div></div>
+          <div class="num-pill">1</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-hitPoints" class="row-label">Visualise hit points</span>
+        <div id="chk-hits" class="checkbox"></div>
+      </div>
+
+      <div class="row">
+        <span id="lbl-hitRadius" class="row-label">hitRadius</span>
+        <div class="slider-wrap">
+          <div class="rail"><div class="rail-fill" style="width:14%"></div><div class="rail-thumb" style="left:14%"></div></div>
+          <div class="num-pill">20</div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="cursor" viewBox="0 0 24 24" fill="none">
+      <path d="M5 3L5 19L9.4 14.8L12.6 21L15 19.7L11.8 13.6L17.6 13.6L5 3Z" fill="#0d0f12" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { BezierCurveEditorScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    document.body.style.background = config.bgColor;
+    document.getElementById('stage').style.background = config.bgColor;
+
+    const scene = new BezierCurveEditorScene(
+      document.getElementById('plot'),
+      {
+        swatchBar: document.getElementById('swatches'),
+        curveInputs: [document.getElementById('c0'), document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3')],
+        checkbox: document.getElementById('chk-hits'),
+        cursor: document.getElementById('cursor'),
+        labels: {
+          curve: document.getElementById('lbl-curve'),
+          pathWidth: document.getElementById('lbl-pathWidth'),
+          axisWidth: document.getElementById('lbl-axisWidth'),
+          controlRadius: document.getElementById('lbl-controlRadius'),
+          tetherWidth: document.getElementById('lbl-tetherWidth'),
+          hitPoints: document.getElementById('lbl-hitPoints'),
+          hitRadius: document.getElementById('lbl-hitRadius'),
+        },
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 180, 180, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

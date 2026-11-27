@@ -1,15 +1,18 @@
 import { z } from 'zod';
+import { themeSchema } from '../../core/types';
 
 export const framerAiPromptSchema = z.object({
-  headerTitle: z.string().default('New Chat'),
-  placeholder: z.string().default('Ask Framer...'),
-  promptText: z
-    .string()
-    .default('Create a sleek black homepage for an AI well-being research lab called Bloom.'),
-  modelName: z.string().default('Opus 4.8'),
-  accentColor: z.string().default('#3b82f6'),
-  highlightColor: z.string().default('#e0f2fe'),
-  backgroundColor: z.string().default('#010208'),
+  content: z.object({
+    headerTitle: z.string(),
+    placeholder: z.string(),
+    promptText: z.string(),
+    modelName: z.string(),
+  }),
+  theme: themeSchema,
+  camera: z.object({
+    enableMacroPush: z.boolean(),
+    macroScale: z.number().min(1).max(3.5),
+  }),
 });
 
 export type FramerAiPromptProps = z.infer<typeof framerAiPromptSchema>;

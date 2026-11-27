@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Particle Orb 3D — WebGL2 GPU Point-Sprite Replication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #060d0e; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="960" height="600"></canvas>
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { ParticleOrb3DScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    const canvas = document.getElementById('stage');
+    const scene = new ParticleOrb3DScene(canvas, config);
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const total = 396;
+      const fps = 60;
+      const tick = () => {
+        scene.renderFrame(f % total, total, fps);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

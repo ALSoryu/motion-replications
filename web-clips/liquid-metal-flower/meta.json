@@ -1,0 +1,9 @@
+{
+  "slug": "liquid-metal-flower",
+  "title": "Krea · 液态金属球体形变花瓣 Logo",
+  "engine": "WebGL2 GLSL 3D Raymarching SDF + PBR Chrome",
+  "width": 1024,
+  "height": 576,
+  "fps": 24,
+  "frames": 193
+}

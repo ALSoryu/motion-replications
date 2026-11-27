@@ -1,0 +1,10 @@
+{
+  "slug": "ai-thinking-matrix",
+  "clipId": "271fc52f-dc2d-4c88-88f9-896e43ef1c17",
+  "title": "8态 3D 球面棋盘 AI 思考矩阵 · AI Thinking Matrix",
+  "width": 1152,
+  "height": 720,
+  "fps": 60,
+  "frames": 360,
+  "engine": "WebGL2 GLSL 3D Spherical Checkerboard Orbs + Shimmer Typography"
+}

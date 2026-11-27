@@ -27,13 +27,22 @@
     "render:info": "npm run render:topography && npm run render:aimatrix && npm run render:magnetic && npm run render:blueprint",
     "render:typo": "npm run render:oddlights && npm run render:kreak3 && npm run render:allo && npm run render:helix && npm run render:specimen",
     "render:uifx": "npm run render:gacha && npm run render:typewriter && npm run render:fintechdial && npm run render:sphere && npm run render:metalflower && npm run render:particleorb && npm run render:warp",
-    "render:all": "npm run render:framer && npm run render:linegraph && npm run render:scramble && npm run render:info && npm run render:typo && npm run render:uifx"
+    "render:all": "npm run render:framer && npm run render:linegraph && npm run render:scramble && npm run render:info && npm run render:typo && npm run render:uifx",
+    "render:web:topography": "node scripts/render-web.mjs topography-poster",
+    "render:web:metalflower": "node scripts/render-web.mjs liquid-metal-flower",
+    "render:web:particleorb": "node scripts/render-web.mjs particle-orb-3d",
+    "render:web:aimatrix": "node scripts/render-web.mjs ai-thinking-matrix",
+    "render:web:framer": "node scripts/render-web.mjs framer-ai-prompt",
+    "render:web:gacha": "node scripts/render-web.mjs gacha-capsule",
+    "render:web:oddlights": "node scripts/render-web.mjs odd-lights-coverflow",
+    "render:web:all": "npm run render:web:topography && npm run render:web:metalflower && npm run render:web:particleorb && npm run render:web:aimatrix && npm run render:web:framer && npm run render:web:gacha && npm run render:web:oddlights"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.242",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.242",
+    "three": "^0.187.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

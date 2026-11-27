@@ -1,0 +1,36 @@
+export const PRESETS = {
+  reference: {
+    bgColor: '#000000',
+    tileColor: [1.0, 1.0, 1.0],
+    dimColor: [0.22, 0.22, 0.22],
+    labelColor: '#d4d4d8',
+    labelShimmerColor: '#ffffff',
+    states: [
+      { id: 0, label: 'Thinking', mode: 0 },
+      { id: 1, label: 'Searching', mode: 1 },
+      { id: 2, label: 'Exploring', mode: 2 },
+      { id: 3, label: 'Deciding', mode: 3 },
+      { id: 4, label: 'Generating', mode: 4 },
+      { id: 5, label: 'Extracting', mode: 5 },
+      { id: 6, label: 'Accelerating', mode: 6 },
+      { id: 7, label: 'Defining', mode: 7 },
+    ],
+  },
+  selfMedia: {
+    bgColor: '#050608',
+    tileColor: [0.85, 0.96, 0.37],
+    dimColor: [0.16, 0.20, 0.10],
+    labelColor: '#9ca3af',
+    labelShimmerColor: '#d9f99d',
+    states: [
+      { id: 0, label: '深度思考', mode: 0 },
+      { id: 1, label: '全网检索', mode: 1 },
+      { id: 2, label: '路径探索', mode: 2 },
+      { id: 3, label: '策略决策', mode: 3 },
+      { id: 4, label: '代码生成', mode: 4 },
+      { id: 5, label: '特征提取', mode: 5 },
+      { id: 6, label: '推理加速', mode: 6 },
+      { id: 7, label: '结论收敛', mode: 7 },
+    ],
+  },
+};

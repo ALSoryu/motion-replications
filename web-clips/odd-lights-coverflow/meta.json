@@ -1,0 +1,10 @@
+{
+  "slug": "odd-lights-coverflow",
+  "clipId": "62a3296d-b3c5-4c5e-8fbe-60f853ef97b2",
+  "title": "Three.js 3D 棚拍奇趣台灯与透视封面流 · Odd Lights Coverflow",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 300,
+  "engine": "Three.js 3D PBR Studio Lamp Renders + Perspective Coverflow"
+}

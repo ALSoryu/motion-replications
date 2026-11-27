@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Odd Lights Coverflow — Three.js 3D Studio Lamps & Coverflow</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #b30e14;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 960px;
+      height: 600px;
+      overflow: hidden;
+      background: #b30e14;
+    }
+    canvas#gl {
+      position: absolute;
+      inset: 0;
+      width: 960px;
+      height: 600px;
+      display: block;
+    }
+    .brand-title {
+      position: absolute;
+      left: 38px;
+      bottom: 16px;
+      color: #ffffff;
+      font-family: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif;
+      font-size: 118px;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      font-weight: 400;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      transform: scaleX(0.84);
+      transform-origin: left bottom;
+      pointer-events: none;
+    }
+    .brand-right {
+      font-style: italic;
+      letter-spacing: -0.03em;
+    }
+    .catalog-meta {
+      position: absolute;
+      right: 36px;
+      bottom: 34px;
+      text-align: right;
+      color: rgba(255, 255, 255, 0.90);
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      line-height: 1.48;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .catalog-code {
+      opacity: 0.72;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="960" height="600"></canvas>
+    <div class="brand-title">
+      <span id="brand-left">Odd</span>
+      <span id="brand-right" class="brand-right">Lights</span>
+    </div>
+    <div class="catalog-meta">
+      <div id="meta-code" class="catalog-code">OL-004</div>
+      <div id="meta-title">CREASE, £140</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { OddLightsCoverflowScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    document.body.style.background = config.bgColor;
+    document.getElementById('stage').style.background = config.bgColor;
+
+    const scene = new OddLightsCoverflowScene(
+      document.getElementById('gl'),
+      {
+        brandLeft: document.getElementById('brand-left'),
+        brandRight: document.getElementById('brand-right'),
+        metaCode: document.getElementById('meta-code'),
+        metaTitle: document.getElementById('meta-title'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 300, 300, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

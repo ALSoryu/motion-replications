@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Thinking Matrix — WebGL2 3D Spherical Checkerboard Orbs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1152px;
+      height: 720px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    }
+    #stage-wrap {
+      position: relative;
+      width: 1152px;
+      height: 720px;
+      background: #000000;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 1152px;
+      height: 720px;
+      display: block;
+    }
+    #labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .state-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 14.5px;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <canvas id="gl" width="1152" height="720"></canvas>
+    <div id="labels"></div>
+  </div>
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { AIThinkingMatrixScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    document.body.style.background = config.bgColor;
+    document.getElementById('stage-wrap').style.background = config.bgColor;
+
+    const scene = new AIThinkingMatrixScene(
+      document.getElementById('gl'),
+      document.getElementById('labels'),
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 360, 360, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

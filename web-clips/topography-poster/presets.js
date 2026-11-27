@@ -1,0 +1,28 @@
+export const PRESETS = {
+  reference: {
+    backdropColor: [0.71, 0.682, 0.643],
+    posterBg: [0.015, 0.02, 0.028],
+    contourColor: [0.64, 0.80, 0.90],
+    sunColor: [1.0, 0.235, 0.165],
+    sunHighlight: [0.56, 0.74, 0.86],
+    dotBase: [0.80, 0.77, 0.72],
+    dotActive: [0.96, 0.34, 0.26],
+    stripeFreq: 18.5,
+    speed: 0.72,
+    captionTitle: '',
+    captionSub: '',
+  },
+  selfMedia: {
+    backdropColor: [0.11, 0.12, 0.13],
+    posterBg: [0.02, 0.025, 0.035],
+    contourColor: [0.85, 0.96, 0.37],
+    sunColor: [0.85, 0.96, 0.37],
+    sunHighlight: [0.98, 1.0, 0.86],
+    dotBase: [0.65, 0.67, 0.63],
+    dotActive: [0.85, 0.96, 0.37],
+    stripeFreq: 18.5,
+    speed: 0.8,
+    captionTitle: 'SYSTEM TOPOLOGY',
+    captionSub: 'AI 架构底层演化图谱 · EP.01',
+  },
+};

@@ -1,0 +1,10 @@
+{
+  "slug": "particle-orb-3d",
+  "clipId": "13526adc-b5d1-496e-b369-7a346198da81",
+  "title": "3D GPU 微粒球核形变 · Particle Orb",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 396,
+  "engine": "WebGL2 GPU 20,000 Point-Sprite Shaders"
+}

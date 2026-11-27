@@ -1,0 +1,10 @@
+{
+  "slug": "gacha-capsule",
+  "clipId": "fbbfdca8-1358-4158-93df-298b7e0ec463",
+  "title": "Three.js 3D 玻璃扭蛋胶囊与实体硬币掉落 · Gacha Capsule",
+  "width": 1080,
+  "height": 1080,
+  "fps": 60,
+  "frames": 360,
+  "engine": "Three.js 3D WebGL PBR Glass + Metallic Coins + Floor Mirror"
+}

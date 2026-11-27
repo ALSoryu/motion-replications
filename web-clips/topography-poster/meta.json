@@ -1,0 +1,9 @@
+{
+  "slug": "topography-poster",
+  "title": "红日与暗黑等高线 · 3D 地形 Shader 海报信息图",
+  "engine": "WebGL2 GLSL Fragment Shader",
+  "width": 960,
+  "height": 600,
+  "fps": 60,
+  "frames": 395
+}

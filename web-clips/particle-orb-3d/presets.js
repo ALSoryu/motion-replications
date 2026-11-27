@@ -1,0 +1,26 @@
+export const PRESETS = {
+  reference: {
+    bgColor: [0.024, 0.051, 0.055],
+    shellColor: [0.84, 0.92, 0.93],
+    coreColor: [0.36, 0.78, 0.88],
+    haloColor: [0.58, 0.74, 0.78],
+    shellParticles: 13500,
+    haloParticles: 2400,
+    coreParticles: 6800,
+    shellRadius: 1.05,
+    speed: 1.0,
+    mode: 'atom-layers',
+  },
+  selfMedia: {
+    bgColor: [0.03, 0.035, 0.05],
+    shellColor: [0.95, 0.98, 0.85],
+    coreColor: [0.85, 0.96, 0.37],
+    haloColor: [0.55, 0.72, 0.30],
+    shellParticles: 13500,
+    haloParticles: 2400,
+    coreParticles: 6800,
+    shellRadius: 1.05,
+    speed: 1.05,
+    mode: 'atom-layers',
+  },
+};

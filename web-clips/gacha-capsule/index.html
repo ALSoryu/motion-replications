@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Gacha Capsule — Three.js 3D PBR Glass & Metallic Coins</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f8f9fb 0%, #eff2f6 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      position: relative;
+      width: 1080px;
+      height: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    .iphone {
+      position: relative;
+      width: 702px;
+      height: 942px;
+      margin-top: -12px;
+      background: linear-gradient(180deg, #fafafa 0%, #f1f3f7 68%, #f8f9fb 100%);
+      border: 17px solid #16181c;
+      border-top: none;
+      border-radius: 0 0 112px 112px;
+      overflow: hidden;
+      box-shadow:
+        0 40px 90px rgba(15, 23, 42, 0.14),
+        0 12px 28px rgba(15, 23, 42, 0.08),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+    canvas#gl {
+      position: absolute;
+      inset: 0;
+      width: 668px;
+      height: 925px;
+      display: block;
+    }
+    /* Subtle floor reflection fade veil inside phone screen */
+    .floor-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 290px;
+      background: linear-gradient(180deg, rgba(244, 246, 250, 0.0) 0%, rgba(244, 246, 250, 0.68) 68%, rgba(246, 247, 250, 0.96) 100%);
+      pointer-events: none;
+    }
+    /* Floating dark glass toast pill */
+    .toast-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      height: 76px;
+      padding: 0 28px 0 14px;
+      border-radius: 999px;
+      background: rgba(20, 21, 25, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24), 0 4px 12px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .toast-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+    .toast-name {
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .toast-shares {
+      font-size: 26px;
+      font-weight: 400;
+      color: rgba(226, 232, 240, 0.62);
+      margin-left: 2px;
+    }
+    .toast-sep {
+      width: 1.5px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 4px;
+    }
+    .toast-counter {
+      font-size: 26px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+    .home-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: 224px;
+      height: 9px;
+      border-radius: 999px;
+      background: #14161a;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="iphone">
+      <canvas id="gl" width="1336" height="1850"></canvas>
+      <div class="floor-fade"></div>
+
+      <div id="toast-pill" class="toast-pill">
+        <div id="toast-dot" class="toast-dot">D</div>
+        <span id="toast-name" class="toast-name">Disney</span>
+        <span id="toast-shares" class="toast-shares">10 shares</span>
+        <span class="toast-sep"></span>
+        <span id="toast-counter" class="toast-counter">1/5</span>
+      </div>
+
+      <div class="home-bar"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PRESETS } from './presets.js';
+    import { GachaCapsuleScene } from './Scene.js';
+
+    const params = new URLSearchParams(location.search);
+    const presetName = params.get('preset') || 'reference';
+    const isRenderMode = params.get('render') === '1';
+    const config = PRESETS[presetName] || PRESETS.reference;
+
+    const scene = new GachaCapsuleScene(
+      document.getElementById('gl'),
+      {
+        pill: document.getElementById('toast-pill'),
+        dot: document.getElementById('toast-dot'),
+        name: document.getElementById('toast-name'),
+        shares: document.getElementById('toast-shares'),
+        counter: document.getElementById('toast-counter'),
+      },
+      config
+    );
+
+    window.__scene = {
+      renderFrame(frame, totalFrames, fps) {
+        scene.renderFrame(frame, totalFrames, fps);
+      },
+    };
+    window.__sceneReady = true;
+
+    if (!isRenderMode) {
+      let f = 0;
+      const tick = () => {
+        scene.renderFrame(f % 360, 360, 60);
+        f++;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
